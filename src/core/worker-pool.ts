@@ -13538,10 +13538,14 @@ function setupWorkerHandlers(
           // Fallback: send static session card
           try {
             const localCliReadyAtBuild = isLocalCliOpenReady(ds, { cliId: effectiveCliId });
+            // Automatic fallback cards are ordinary session replies. Keep the
+            // Web Terminal card private to an explicit `/term` or
+            // `get_write_link` request instead of advertising a terminal on
+            // every reply.
             const cardJson = buildSessionCard(
               ds.session.sessionId,
               sessionAnchorId(ds),
-              readOnlyUrl,
+              '',
               ds.session.title || sessionCliDisplayName(ds, botCfg),
               effectiveCliId,
               undefined,
@@ -13560,7 +13564,7 @@ function setupWorkerHandlers(
               const readyCardJson = buildSessionCard(
                 ds.session.sessionId,
                 sessionAnchorId(ds),
-                readOnlyUrl,
+                '',
                 ds.session.title || sessionCliDisplayName(ds, botCfg),
                 effectiveCliId,
                 undefined,

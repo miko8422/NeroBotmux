@@ -1,4 +1,20 @@
-# MikuDance
+# NeroBotmux
+
+NeroBotmux is the foundation repository for the next MikuBot Manager system.
+It starts from the native botmux session runtime so existing session lifecycle,
+non-destructive observation, control and Lark transport behavior remain
+available while the Manager framework is rebuilt above them.
+
+The executable remains `botmux` during this foundation stage. Renaming the
+binary is deferred until the new Manager contracts and migration boundary are
+stable.
+
+The framework requirements are in
+[`docs/mikubot-manager-framework-requirements.md`](docs/mikubot-manager-framework-requirements.md).
+
+---
+
+# botmux baseline
 
 A personal Feishu (Lark) assistant that manages all your AI coding sessions and keeps you up to date on AI news. It is built on [botmux](https://github.com/deepcoldy/botmux), which runs Codex / Claude Code sessions behind Feishu bots.
 

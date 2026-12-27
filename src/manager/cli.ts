@@ -400,7 +400,7 @@ async function cmdLaunch(args: Args): Promise<number> {
   return withCaller(args, async (caller, registry, users) => {
     // Profiles run on their own sandboxed executor; the host admin (and
     // profiles with sandbox off) use the shared executor.
-    const cli = flag(args, '--cli') ?? caller.user?.settings.defaultCli ?? 'codex';
+    const cli = flag(args, '--cli') ?? caller.user?.settings.defaultCli ?? 'antigravity';
     let executor: OnlineDaemonInfo;
     if (caller.user && caller.user.settings.sandbox !== false) {
       if (!isExecutorCli(cli)) throw new Error(`--cli must be one of ${EXECUTOR_CLIS.join(', ')}`);
@@ -870,7 +870,7 @@ async function cmdSetup(args: Args): Promise<number> {
   }
   Object.assign(mgr, {
     larkAppSecret: secret,
-    cliId: 'codex',
+    cliId: 'antigravity',
     ...(executor.cliPathOverride ? { cliPathOverride: executor.cliPathOverride } : {}),
     defaultWorkingDir: workspace,
     ...(Array.isArray(executor.allowedUsers) && mgr.allowedUsers === undefined ? { allowedUsers: executor.allowedUsers } : {}),
@@ -878,6 +878,7 @@ async function cmdSetup(args: Args): Promise<number> {
     // markdown, progress and the final answer instead of a raw PTY screen.
     replyCardMode: 'unified',
     disableStreamingCard: false,
+    hiddenStreamingCardButtons: ['terminal'],
     // manager_bot is a chat bot only; don't enable the VC meeting agent by default.
     ...(mgr.vcMeetingAgent === undefined ? { vcMeetingAgent: { enabled: false } } : {}),
     manager: true,

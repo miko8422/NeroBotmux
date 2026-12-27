@@ -246,6 +246,7 @@ const OPTION_BY_KEY: ReadonlyMap<string, CliSelectOption> = new Map(
  */
 export const CLI_SELECTION_ALIASES: Readonly<Record<string, string>> = {
   ...CLI_ID_CHOICES,
+  agy: 'antigravity',
   traecli: 'traex',
 };
 

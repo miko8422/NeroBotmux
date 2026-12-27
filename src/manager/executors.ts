@@ -10,7 +10,7 @@ import { withFileLock } from '../utils/file-lock.js';
 import type { ManagerUser, UserStore } from './users.js';
 
 /** CLIs an executor can run today (tier 1; tier 2 comes with phase 5). */
-export const EXECUTOR_CLIS = ['codex', 'claude-code'] as const;
+export const EXECUTOR_CLIS = ['codex', 'antigravity'] as const;
 export type ExecutorCli = typeof EXECUTOR_CLIS[number];
 
 export function isExecutorCli(cli: string): cli is ExecutorCli {
@@ -33,7 +33,7 @@ export function executorEntry(profile: ManagerUser, cli: ExecutorCli, template?:
     larkAppId: executorAppId(profile.userId, cli),
     apiOnly: true,
     cliId: cli,
-    ...(cli === 'codex' && typeof template?.cliPathOverride === 'string' ? { cliPathOverride: template.cliPathOverride } : {}),
+    ...(typeof template?.cliPathOverride === 'string' ? { cliPathOverride: template.cliPathOverride } : {}),
     ...(cli === 'codex' ? { codexAuthSync: 'shared' } : {}),
     sandbox: true,
     defaultWorkingDir: roots[0],

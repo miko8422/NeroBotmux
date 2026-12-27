@@ -15,8 +15,10 @@ const EMPTY_STATE: FoundationState = { sessions: [], events: [], controls: [], w
 
 export class FoundationStore {
   private state: FoundationState;
+  private readonly filePath?: string;
 
-  constructor(private readonly filePath?: string) {
+  constructor(filePath?: string) {
+    this.filePath = filePath;
     this.state = this.read();
   }
 

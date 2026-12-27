@@ -19,6 +19,16 @@ botmux capability selection recorded in
 uses the native botmux kernel through a narrow adapter and deliberately leaves
 product workflows outside that layer.
 
+For a clean machine without Bun, `node_modules` or registry access, the
+foundation smoke test runs with Node 22+ alone:
+
+```bash
+npm run foundation:smoke
+```
+
+The full legacy botmux build and Vitest suite still require the dependencies
+listed in `package.json`.
+
 ---
 
 # Legacy botmux baseline

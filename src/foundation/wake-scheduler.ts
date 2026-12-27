@@ -3,7 +3,8 @@ import type { WakeRequest } from './contracts.js';
 import { FoundationStore } from './store.js';
 
 export class WakeScheduler {
-  constructor(private readonly store: FoundationStore) {}
+  private readonly store: FoundationStore;
+  constructor(store: FoundationStore) { this.store = store; }
   schedule(sessionId: string, reason: string, dueAt: number, recurringMs?: number): WakeRequest {
     const wake: WakeRequest = { id: randomUUID(), sessionId, reason, dueAt, createdAt: Date.now(), ...(recurringMs ? { recurringMs } : {}) };
     this.store.addWake(wake); return wake;

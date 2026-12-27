@@ -4,12 +4,16 @@
 
 - `npm run foundation:typecheck`
 - `npm run foundation:test`
+- `npm run foundation:smoke` on a clean Node-only checkout
 - 5 foundation tests passed
 - repository visibility verified as `PUBLIC`
 
 The foundation tests cover event/time-step wake, non-destructive observation,
 idempotent control queue, epoch handoff, scheduled-job boundary, Lark event
 normalization, durable Manager session reopening and archive lookup.
+
+The smoke test uses Node 22+'s built-in TypeScript stripping and has no
+`node_modules`, Bun or npm registry dependency.
 
 ## Legacy suite status
 
@@ -29,6 +33,9 @@ botmux services configured.
 
 ```bash
 # From the NeroBotmux checkout
+npm run foundation:smoke
+
+# These two commands require the development dependencies to already be present.
 npm run foundation:typecheck
 npm run foundation:test
 

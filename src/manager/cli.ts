@@ -877,7 +877,9 @@ async function cmdSetup(args: Args): Promise<number> {
     // Manager replies use the unified Lark card so users see rendered
     // markdown, progress and the final answer instead of a raw PTY screen.
     replyCardMode: 'unified',
-    disableStreamingCard: false,
+    // Manager follows MikuDance-Byte: publish only the settled result card.
+    // Live PTY/status cards remain opt-in through an explicit /card request.
+    disableStreamingCard: true,
     hiddenStreamingCardButtons: ['terminal'],
     // manager_bot is a chat bot only; don't enable the VC meeting agent by default.
     ...(mgr.vcMeetingAgent === undefined ? { vcMeetingAgent: { enabled: false } } : {}),

@@ -12,9 +12,20 @@ stable.
 The framework requirements are in
 [`docs/mikubot-manager-framework-requirements.md`](docs/mikubot-manager-framework-requirements.md).
 
+The new foundation is documented in
+[`docs/foundation-architecture.md`](docs/foundation-architecture.md), with the
+botmux capability selection recorded in
+[`docs/botmux-capability-map.md`](docs/botmux-capability-map.md). The foundation
+uses the native botmux kernel through a narrow adapter and deliberately leaves
+product workflows outside that layer.
+
 ---
 
-# botmux baseline
+# Legacy botmux baseline
+
+The section below is retained as a compatibility reference for the original
+botmux product. Its Manager and Lark behavior is being migrated selectively
+through the foundation contracts and is not the definition of the new base.
 
 A personal Feishu (Lark) assistant that manages all your AI coding sessions and keeps you up to date on AI news. It is built on [botmux](https://github.com/deepcoldy/botmux), which runs Codex / Claude Code sessions behind Feishu bots.
 

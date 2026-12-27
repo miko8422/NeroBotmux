@@ -47,6 +47,8 @@
     "creds:sync": "bun dist/cli.js suspend --isolated",
     "switch:here": "bun run build && bun run use:here",
     "test": "vitest run --project unit",
+    "foundation:test": "vitest run --project unit test/foundation-runtime.test.ts",
+    "foundation:typecheck": "tsc --noEmit",
     "test:all": "vitest run",
     "test:e2e": "vitest run --project e2e",
     "test:bun": "node scripts/run-bun-tests.mjs",

@@ -874,8 +874,10 @@ async function cmdSetup(args: Args): Promise<number> {
     ...(executor.cliPathOverride ? { cliPathOverride: executor.cliPathOverride } : {}),
     defaultWorkingDir: workspace,
     ...(Array.isArray(executor.allowedUsers) && mgr.allowedUsers === undefined ? { allowedUsers: executor.allowedUsers } : {}),
-    // Chat-like replies: no live streaming status card per turn.
-    disableStreamingCard: true,
+    // Manager replies use the unified Lark card so users see rendered
+    // markdown, progress and the final answer instead of a raw PTY screen.
+    replyCardMode: 'unified',
+    disableStreamingCard: false,
     // manager_bot is a chat bot only; don't enable the VC meeting agent by default.
     ...(mgr.vcMeetingAgent === undefined ? { vcMeetingAgent: { enabled: false } } : {}),
     manager: true,

@@ -871,7 +871,6 @@ async function cmdSetup(args: Args): Promise<number> {
   Object.assign(mgr, {
     larkAppSecret: secret,
     cliId: 'antigravity',
-    ...(executor.cliPathOverride ? { cliPathOverride: executor.cliPathOverride } : {}),
     defaultWorkingDir: workspace,
     ...(Array.isArray(executor.allowedUsers) && mgr.allowedUsers === undefined ? { allowedUsers: executor.allowedUsers } : {}),
     // Manager replies use the unified Lark card so users see rendered

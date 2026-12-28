@@ -13921,9 +13921,10 @@ function setupWorkerHandlers(
           // was still running the prompt.
           if (ds.lastScreenStatus === 'idle' || ds.lastScreenStatus === 'limited') {
             recordUsageForDaemonSession(ds);
-            if (ds.lastScreenStatus === 'idle' && (prevStatus === 'working' || prevStatus === 'analyzing')) {
-              void finishTurnReactions(ds);
-            }
+            // Do not mark the user's message DONE from the PTY idle heuristic.
+            // Antigravity can report an idle screen before its final transcript
+            // output has been delivered to Lark. The DONE reaction is completed
+            // after deliverFinalOutput sends the result card below.
           }
           if (
             ds.lastScreenStatus === 'idle'
@@ -17198,6 +17199,7 @@ function deliverFinalOutput(
           `[${t}] VC listener fallback replayed existing provider result `
           + `(turn ${msg.turnId.substring(0, 8)})`,
         );
+        await finishTurnReactions(ds);
         onComplete?.(true, preparedListenerReply.messageId);
         return;
       }
@@ -17295,6 +17297,10 @@ function deliverFinalOutput(
           explicit ? explicit.feedback?.requesterSubjectId : feedbackRequesterSubjectId,
           getBot(ds.larkAppId).config.feedbackWebhooks?.destinations, t, explicit ? messageId : undefined);
       }
+      // The result must be visible before the user's message changes to DONE.
+      // This is especially important for Antigravity, whose screen can become
+      // idle before its transcript final output reaches the Lark transport.
+      await finishTurnReactions(ds);
       onComplete?.(true, messageId);
     } catch (err: any) {
       if (!isStillOwned()) { onComplete?.(false); return; }

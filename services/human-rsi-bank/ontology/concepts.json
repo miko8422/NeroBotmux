@@ -1,0 +1,2284 @@
+{
+  "ontology_version": "1",
+  "description": "Seed ontology for LLM and Agent concepts only. Generated from the curated Phase 1/2 seed catalog.",
+  "concepts": [
+    {
+      "concept_id": "llm.transformer.transformer_architecture",
+      "canonical_term": "Transformer architecture",
+      "domain": "llm",
+      "scope_statement": "Core architecture using attention and feed-forward blocks.",
+      "aliases": [
+        "attention",
+        "transformer"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.tokenization",
+      "canonical_term": "tokenization",
+      "domain": "llm",
+      "scope_statement": "Mapping text into model tokens.",
+      "aliases": [
+        "tokens",
+        "bpe",
+        "wordpiece"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.embedding",
+      "canonical_term": "embedding",
+      "domain": "llm",
+      "scope_statement": "Mapping tokens to dense vectors.",
+      "aliases": [
+        "embeddings",
+        "vector representation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.positional_encoding",
+      "canonical_term": "positional encoding",
+      "domain": "llm",
+      "scope_statement": "Representing token order.",
+      "aliases": [
+        "position embeddings",
+        "RoPE"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.residual_connection",
+      "canonical_term": "residual connection",
+      "domain": "llm",
+      "scope_statement": "Adding a block input back to its output.",
+      "aliases": [
+        "skip connection",
+        "residual stream"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.layer_normalization",
+      "canonical_term": "layer normalization",
+      "domain": "llm",
+      "scope_statement": "Normalizing activations inside a network.",
+      "aliases": [
+        "layernorm",
+        "RMSNorm"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.feed_forward_network",
+      "canonical_term": "feed-forward network",
+      "domain": "llm",
+      "scope_statement": "Per-token nonlinear transformation in a transformer block.",
+      "aliases": [
+        "FFN",
+        "MLP block"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.logits",
+      "canonical_term": "logits",
+      "domain": "llm",
+      "scope_statement": "Model scores before probability normalization.",
+      "aliases": [
+        "unnormalized scores"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.softmax",
+      "canonical_term": "softmax",
+      "domain": "llm",
+      "scope_statement": "Converting logits into a probability distribution.",
+      "aliases": [
+        "probability normalization"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.transformer.autoregressive_modeling",
+      "canonical_term": "autoregressive modeling",
+      "domain": "llm",
+      "scope_statement": "Predicting each next token from prior context.",
+      "aliases": [
+        "next-token prediction"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.self_attention",
+      "canonical_term": "self-attention",
+      "domain": "llm",
+      "scope_statement": "Relating each token to other tokens in the sequence.",
+      "aliases": [
+        "attention"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.query_key_value",
+      "canonical_term": "query key value",
+      "domain": "llm",
+      "scope_statement": "The three projections used by attention.",
+      "aliases": [
+        "QKV",
+        "Q K V"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.scaled_dot_product_attention",
+      "canonical_term": "scaled dot-product attention",
+      "domain": "llm",
+      "scope_statement": "Attention scores scaled by key dimension.",
+      "aliases": [
+        "SDPA"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.multi_head_attention",
+      "canonical_term": "multi-head attention",
+      "domain": "llm",
+      "scope_statement": "Parallel attention heads with separate projections.",
+      "aliases": [
+        "MHA"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.causal_mask",
+      "canonical_term": "causal mask",
+      "domain": "llm",
+      "scope_statement": "Preventing a token from attending to future tokens.",
+      "aliases": [
+        "look-ahead mask"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.kv_cache",
+      "canonical_term": "KV cache",
+      "domain": "llm",
+      "scope_statement": "Reusing key and value tensors during decoding.",
+      "aliases": [
+        "kv-cache",
+        "key value cache"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.grouped_query_attention",
+      "canonical_term": "grouped-query attention",
+      "domain": "llm",
+      "scope_statement": "Sharing key/value heads across query heads.",
+      "aliases": [
+        "GQA"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.multi_query_attention",
+      "canonical_term": "multi-query attention",
+      "domain": "llm",
+      "scope_statement": "Using one key/value head for many query heads.",
+      "aliases": [
+        "MQA"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.flash_attention",
+      "canonical_term": "flash attention",
+      "domain": "llm",
+      "scope_statement": "Memory-efficient exact attention computation.",
+      "aliases": [
+        "FlashAttention"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.attention.long_context_attention",
+      "canonical_term": "long-context attention",
+      "domain": "llm",
+      "scope_statement": "Attention strategies for large context windows.",
+      "aliases": [
+        "long context"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.pretraining",
+      "canonical_term": "pretraining",
+      "domain": "llm",
+      "scope_statement": "Learning general language patterns from large corpora.",
+      "aliases": [
+        "foundation model training"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.supervised_fine_tuning",
+      "canonical_term": "supervised fine-tuning",
+      "domain": "llm",
+      "scope_statement": "Training on labeled instruction-response examples.",
+      "aliases": [
+        "SFT",
+        "instruction tuning"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.instruction_tuning",
+      "canonical_term": "instruction tuning",
+      "domain": "llm",
+      "scope_statement": "Adapting a model to follow user instructions.",
+      "aliases": [
+        "instruction following"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.preference_optimization",
+      "canonical_term": "preference optimization",
+      "domain": "llm",
+      "scope_statement": "Optimizing behavior from preferences.",
+      "aliases": [
+        "alignment training"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.rlhf",
+      "canonical_term": "RLHF",
+      "domain": "llm",
+      "scope_statement": "Preference-based reinforcement learning.",
+      "aliases": [
+        "reinforcement learning from human feedback"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.dpo",
+      "canonical_term": "DPO",
+      "domain": "llm",
+      "scope_statement": "Direct optimization on preference pairs.",
+      "aliases": [
+        "direct preference optimization"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.synthetic_data",
+      "canonical_term": "synthetic data",
+      "domain": "llm",
+      "scope_statement": "Training data produced by models or programs.",
+      "aliases": [
+        "generated training data"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.data_mixture",
+      "canonical_term": "data mixture",
+      "domain": "llm",
+      "scope_statement": "Relative composition of training sources.",
+      "aliases": [
+        "training mixture"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.curriculum_learning",
+      "canonical_term": "curriculum learning",
+      "domain": "llm",
+      "scope_statement": "Ordering examples by difficulty or structure.",
+      "aliases": [
+        "curriculum"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.training.catastrophic_forgetting",
+      "canonical_term": "catastrophic forgetting",
+      "domain": "llm",
+      "scope_statement": "Loss of prior capabilities during adaptation.",
+      "aliases": [
+        "forgetting"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.decoding",
+      "canonical_term": "decoding",
+      "domain": "llm",
+      "scope_statement": "Selecting tokens from model probabilities.",
+      "aliases": [
+        "generation decoding"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.greedy_decoding",
+      "canonical_term": "greedy decoding",
+      "domain": "llm",
+      "scope_statement": "Selecting the highest-probability token.",
+      "aliases": [
+        "greedy"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.temperature",
+      "canonical_term": "temperature",
+      "domain": "llm",
+      "scope_statement": "Scaling logits before sampling.",
+      "aliases": [
+        "sampling temperature"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.top_k_sampling",
+      "canonical_term": "top-k sampling",
+      "domain": "llm",
+      "scope_statement": "Sampling only from the k most likely tokens.",
+      "aliases": [
+        "top k"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.top_p_sampling",
+      "canonical_term": "top-p sampling",
+      "domain": "llm",
+      "scope_statement": "Sampling from the smallest cumulative-probability set.",
+      "aliases": [
+        "nucleus sampling"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.speculative_decoding",
+      "canonical_term": "speculative decoding",
+      "domain": "llm",
+      "scope_statement": "Using a draft model to accelerate generation.",
+      "aliases": [
+        "spec decode"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.continuous_batching",
+      "canonical_term": "continuous batching",
+      "domain": "llm",
+      "scope_statement": "Batching requests as they arrive.",
+      "aliases": [
+        "dynamic batching"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.prefill",
+      "canonical_term": "prefill",
+      "domain": "llm",
+      "scope_statement": "Processing the input context before generation.",
+      "aliases": [
+        "prompt processing"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.decode_step",
+      "canonical_term": "decode step",
+      "domain": "llm",
+      "scope_statement": "Generating one or more output tokens.",
+      "aliases": [
+        "token generation step"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.inference.time_to_first_token",
+      "canonical_term": "time to first token",
+      "domain": "llm",
+      "scope_statement": "Latency until the first generated token.",
+      "aliases": [
+        "TTFT"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.quantization",
+      "canonical_term": "quantization",
+      "domain": "llm",
+      "scope_statement": "Reducing numerical precision for efficiency.",
+      "aliases": [
+        "int8",
+        "int4",
+        "quant"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.gptq",
+      "canonical_term": "GPTQ",
+      "domain": "llm",
+      "scope_statement": "Post-training quantization using approximate Hessian information.",
+      "aliases": [
+        "weight-only quantization"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.awq",
+      "canonical_term": "AWQ",
+      "domain": "llm",
+      "scope_statement": "Protecting salient weights during quantization.",
+      "aliases": [
+        "activation-aware weight quantization"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.bitsandbytes",
+      "canonical_term": "bitsandbytes",
+      "domain": "llm",
+      "scope_statement": "Common low-bit quantization tooling.",
+      "aliases": [
+        "bnb"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.knowledge_distillation",
+      "canonical_term": "knowledge distillation",
+      "domain": "llm",
+      "scope_statement": "Training a smaller model from a teacher.",
+      "aliases": [
+        "distillation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.pruning",
+      "canonical_term": "pruning",
+      "domain": "llm",
+      "scope_statement": "Removing parameters or structures.",
+      "aliases": [
+        "structured pruning"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.low_rank_adaptation",
+      "canonical_term": "low-rank adaptation",
+      "domain": "llm",
+      "scope_statement": "Adapting a model with low-rank trainable matrices.",
+      "aliases": [
+        "LoRA",
+        "PEFT"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.mixture_of_experts",
+      "canonical_term": "mixture of experts",
+      "domain": "llm",
+      "scope_statement": "Routing tokens to a subset of expert networks.",
+      "aliases": [
+        "MoE"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.model_parallelism",
+      "canonical_term": "model parallelism",
+      "domain": "llm",
+      "scope_statement": "Splitting model computation across devices.",
+      "aliases": [
+        "tensor parallelism"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.compression.memory_bandwidth",
+      "canonical_term": "memory bandwidth",
+      "domain": "llm",
+      "scope_statement": "Hardware transfer limits that constrain inference.",
+      "aliases": [
+        "bandwidth bound"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.benchmark_contamination",
+      "canonical_term": "benchmark contamination",
+      "domain": "llm",
+      "scope_statement": "Overlap between evaluation and training data.",
+      "aliases": [
+        "contamination"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.exact_match",
+      "canonical_term": "exact match",
+      "domain": "llm",
+      "scope_statement": "Evaluation requiring an exact answer match.",
+      "aliases": [
+        "EM"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.pass_at_k",
+      "canonical_term": "pass at k",
+      "domain": "llm",
+      "scope_statement": "Probability that one of k samples succeeds.",
+      "aliases": [
+        "pass@k"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.calibration",
+      "canonical_term": "calibration",
+      "domain": "llm",
+      "scope_statement": "Agreement between confidence and correctness.",
+      "aliases": [
+        "confidence calibration"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.hallucination",
+      "canonical_term": "hallucination",
+      "domain": "llm",
+      "scope_statement": "Unsupported or incorrect generated claims.",
+      "aliases": [
+        "fabrication"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.reasoning_benchmark",
+      "canonical_term": "reasoning benchmark",
+      "domain": "llm",
+      "scope_statement": "Tasks that test multi-step reasoning.",
+      "aliases": [
+        "reasoning evaluation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.instruction_following_evaluation",
+      "canonical_term": "instruction following evaluation",
+      "domain": "llm",
+      "scope_statement": "Measuring compliance with instructions.",
+      "aliases": [
+        "IFEval"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.red_teaming",
+      "canonical_term": "red teaming",
+      "domain": "llm",
+      "scope_statement": "Finding failures through adversarial tests.",
+      "aliases": [
+        "adversarial evaluation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.regression_test",
+      "canonical_term": "regression test",
+      "domain": "llm",
+      "scope_statement": "Checking behavior against a fixed test set.",
+      "aliases": [
+        "capability regression"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "llm.evaluation.evaluation_harness",
+      "canonical_term": "evaluation harness",
+      "domain": "llm",
+      "scope_statement": "Reusable infrastructure for model evaluation.",
+      "aliases": [
+        "eval harness"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.ai_agent",
+      "canonical_term": "AI agent",
+      "domain": "agent",
+      "scope_statement": "A model-driven system that observes, decides, and acts.",
+      "aliases": [
+        "agent"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.agent_loop",
+      "canonical_term": "agent loop",
+      "domain": "agent",
+      "scope_statement": "Repeated observe-plan-act execution.",
+      "aliases": [
+        "observe plan act"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.planner",
+      "canonical_term": "planner",
+      "domain": "agent",
+      "scope_statement": "Component that chooses steps toward a goal.",
+      "aliases": [
+        "planning"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.executor",
+      "canonical_term": "executor",
+      "domain": "agent",
+      "scope_statement": "Component that carries out selected steps.",
+      "aliases": [
+        "execution"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.tool_calling",
+      "canonical_term": "tool calling",
+      "domain": "agent",
+      "scope_statement": "Requesting structured external actions.",
+      "aliases": [
+        "function calling"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.tool_schema",
+      "canonical_term": "tool schema",
+      "domain": "agent",
+      "scope_statement": "Typed description of a tool interface.",
+      "aliases": [
+        "function schema"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.agent_state",
+      "canonical_term": "agent state",
+      "domain": "agent",
+      "scope_statement": "State maintained across an agent run.",
+      "aliases": [
+        "runtime state"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.task_decomposition",
+      "canonical_term": "task decomposition",
+      "domain": "agent",
+      "scope_statement": "Breaking a goal into manageable tasks.",
+      "aliases": [
+        "subtasks"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.delegation",
+      "canonical_term": "delegation",
+      "domain": "agent",
+      "scope_statement": "Assigning work to another agent or process.",
+      "aliases": [
+        "subagent delegation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.core.human_in_the_loop",
+      "canonical_term": "human in the loop",
+      "domain": "agent",
+      "scope_statement": "Human review or intervention during execution.",
+      "aliases": [
+        "HITL",
+        "approval"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_augmented_generation",
+      "canonical_term": "retrieval augmented generation",
+      "domain": "agent",
+      "scope_statement": "Retrieving external context before generation.",
+      "aliases": [
+        "RAG"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.retriever",
+      "canonical_term": "retriever",
+      "domain": "agent",
+      "scope_statement": "Component that selects relevant records.",
+      "aliases": [
+        "retrieval component"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.embedding_search",
+      "canonical_term": "embedding search",
+      "domain": "agent",
+      "scope_statement": "Searching by embedding similarity.",
+      "aliases": [
+        "vector search"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.hybrid_search",
+      "canonical_term": "hybrid search",
+      "domain": "agent",
+      "scope_statement": "Combining lexical and vector retrieval.",
+      "aliases": [
+        "keyword vector search"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.reranker",
+      "canonical_term": "reranker",
+      "domain": "agent",
+      "scope_statement": "Reordering retrieved results with a stronger model.",
+      "aliases": [
+        "reranking"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.chunking",
+      "canonical_term": "chunking",
+      "domain": "agent",
+      "scope_statement": "Splitting source material into retrieval units.",
+      "aliases": [
+        "document chunking"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.metadata_filter",
+      "canonical_term": "metadata filter",
+      "domain": "agent",
+      "scope_statement": "Restricting retrieval by structured metadata.",
+      "aliases": [
+        "filtering"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.context_packing",
+      "canonical_term": "context packing",
+      "domain": "agent",
+      "scope_statement": "Selecting and arranging context for a model.",
+      "aliases": [
+        "context assembly"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.citation_grounding",
+      "canonical_term": "citation grounding",
+      "domain": "agent",
+      "scope_statement": "Linking generated claims to source evidence.",
+      "aliases": [
+        "source grounding"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_evaluation",
+      "canonical_term": "retrieval evaluation",
+      "domain": "agent",
+      "scope_statement": "Measuring retrieval relevance and coverage.",
+      "aliases": [
+        "RAG evaluation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.conversation_memory",
+      "canonical_term": "conversation memory",
+      "domain": "agent",
+      "scope_statement": "Persisting useful conversation state.",
+      "aliases": [
+        "chat memory"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.working_memory",
+      "canonical_term": "working memory",
+      "domain": "agent",
+      "scope_statement": "Temporary state for the current task.",
+      "aliases": [
+        "short-term memory"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.episodic_memory",
+      "canonical_term": "episodic memory",
+      "domain": "agent",
+      "scope_statement": "Records of past interactions or events.",
+      "aliases": [
+        "episode memory"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.semantic_memory",
+      "canonical_term": "semantic memory",
+      "domain": "agent",
+      "scope_statement": "Structured facts and concepts.",
+      "aliases": [
+        "knowledge memory"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.procedural_memory",
+      "canonical_term": "procedural memory",
+      "domain": "agent",
+      "scope_statement": "Reusable procedures and workflows.",
+      "aliases": [
+        "skill memory"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.memory_consolidation",
+      "canonical_term": "memory consolidation",
+      "domain": "agent",
+      "scope_statement": "Turning observations into durable memory.",
+      "aliases": [
+        "consolidation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.memory_retrieval",
+      "canonical_term": "memory retrieval",
+      "domain": "agent",
+      "scope_statement": "Selecting relevant stored memories.",
+      "aliases": [
+        "memory recall"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.memory_decay",
+      "canonical_term": "memory decay",
+      "domain": "agent",
+      "scope_statement": "Reducing trust in old or unverified memories.",
+      "aliases": [
+        "staleness"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.memory_provenance",
+      "canonical_term": "memory provenance",
+      "domain": "agent",
+      "scope_statement": "Tracking where a memory came from.",
+      "aliases": [
+        "memory source"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.memory.memory_deletion",
+      "canonical_term": "memory deletion",
+      "domain": "agent",
+      "scope_statement": "Removing user-requested stored information.",
+      "aliases": [
+        "forgetting request"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.model_context_protocol",
+      "canonical_term": "Model Context Protocol",
+      "domain": "agent",
+      "scope_statement": "A protocol for exposing tools and resources to models.",
+      "aliases": [
+        "MCP"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.mcp_server",
+      "canonical_term": "MCP server",
+      "domain": "agent",
+      "scope_statement": "A process that exposes MCP capabilities.",
+      "aliases": [
+        "MCP server"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.mcp_tool",
+      "canonical_term": "MCP tool",
+      "domain": "agent",
+      "scope_statement": "An action callable through MCP.",
+      "aliases": [
+        "MCP tool"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.mcp_resource",
+      "canonical_term": "MCP resource",
+      "domain": "agent",
+      "scope_statement": "A readable context resource exposed through MCP.",
+      "aliases": [
+        "MCP resource"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.json_rpc",
+      "canonical_term": "JSON-RPC",
+      "domain": "agent",
+      "scope_statement": "Structured request-response transport used by protocols.",
+      "aliases": [
+        "JSON RPC"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.streaming_protocol",
+      "canonical_term": "streaming protocol",
+      "domain": "agent",
+      "scope_statement": "Incremental delivery of model or tool output.",
+      "aliases": [
+        "streaming"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.openai_compatible_api",
+      "canonical_term": "OpenAI compatible API",
+      "domain": "agent",
+      "scope_statement": "An API surface following common OpenAI conventions.",
+      "aliases": [
+        "OpenAI API compatibility"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.provider_adapter",
+      "canonical_term": "provider adapter",
+      "domain": "agent",
+      "scope_statement": "Translation layer for a model provider.",
+      "aliases": [
+        "provider adapter"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.capability_negotiation",
+      "canonical_term": "capability negotiation",
+      "domain": "agent",
+      "scope_statement": "Discovering supported tools or features.",
+      "aliases": [
+        "negotiation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.protocol.sidecar_service",
+      "canonical_term": "sidecar service",
+      "domain": "agent",
+      "scope_statement": "A companion service that supplies shared capabilities.",
+      "aliases": [
+        "sidecar"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.workflow_orchestration",
+      "canonical_term": "workflow orchestration",
+      "domain": "agent",
+      "scope_statement": "Coordinating multiple tasks, tools, or agents.",
+      "aliases": [
+        "orchestration"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.state_machine",
+      "canonical_term": "state machine",
+      "domain": "agent",
+      "scope_statement": "Explicit states and transitions for a workflow.",
+      "aliases": [
+        "workflow state machine"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.parallel_execution",
+      "canonical_term": "parallel execution",
+      "domain": "agent",
+      "scope_statement": "Running independent work concurrently.",
+      "aliases": [
+        "parallel agents"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.queue",
+      "canonical_term": "queue",
+      "domain": "agent",
+      "scope_statement": "Buffering work for controlled execution.",
+      "aliases": [
+        "task queue"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.retry_policy",
+      "canonical_term": "retry policy",
+      "domain": "agent",
+      "scope_statement": "Rules for retrying failed work.",
+      "aliases": [
+        "retries"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.timeout",
+      "canonical_term": "timeout",
+      "domain": "agent",
+      "scope_statement": "Maximum allowed execution time.",
+      "aliases": [
+        "deadline"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.checkpoint",
+      "canonical_term": "checkpoint",
+      "domain": "agent",
+      "scope_statement": "Persisting recoverable progress.",
+      "aliases": [
+        "checkpointing"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.idempotency",
+      "canonical_term": "idempotency",
+      "domain": "agent",
+      "scope_statement": "Safe replay without duplicate side effects.",
+      "aliases": [
+        "idempotent operation"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.saga",
+      "canonical_term": "saga",
+      "domain": "agent",
+      "scope_statement": "Coordinating actions with compensating steps.",
+      "aliases": [
+        "compensating workflow"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.orchestration.observability",
+      "canonical_term": "observability",
+      "domain": "agent",
+      "scope_statement": "Making agent execution inspectable.",
+      "aliases": [
+        "tracing metrics logs"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.prompt_injection",
+      "canonical_term": "prompt injection",
+      "domain": "agent",
+      "scope_statement": "Untrusted content attempting to alter instructions.",
+      "aliases": [
+        "instruction injection"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.tool_permission",
+      "canonical_term": "tool permission",
+      "domain": "agent",
+      "scope_statement": "Rules controlling which tools may run.",
+      "aliases": [
+        "tool authorization"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.sandbox",
+      "canonical_term": "sandbox",
+      "domain": "agent",
+      "scope_statement": "Restricted environment for risky operations.",
+      "aliases": [
+        "execution sandbox"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.secret_handling",
+      "canonical_term": "secret handling",
+      "domain": "agent",
+      "scope_statement": "Protecting keys and sensitive values.",
+      "aliases": [
+        "credential safety"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.data_minimization",
+      "canonical_term": "data minimization",
+      "domain": "agent",
+      "scope_statement": "Keeping only data needed for the purpose.",
+      "aliases": [
+        "minimal retention"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.audit_trail",
+      "canonical_term": "audit trail",
+      "domain": "agent",
+      "scope_statement": "Immutable record of important decisions.",
+      "aliases": [
+        "audit log"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.approval_gate",
+      "canonical_term": "approval gate",
+      "domain": "agent",
+      "scope_statement": "Explicit review before a consequential action.",
+      "aliases": [
+        "approval workflow"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.policy_enforcement",
+      "canonical_term": "policy enforcement",
+      "domain": "agent",
+      "scope_statement": "Applying safety and governance rules.",
+      "aliases": [
+        "policy engine"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.exfiltration",
+      "canonical_term": "exfiltration",
+      "domain": "agent",
+      "scope_statement": "Unauthorized transfer of sensitive data.",
+      "aliases": [
+        "data exfiltration"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "agent.safety.least_privilege",
+      "canonical_term": "least privilege",
+      "domain": "agent",
+      "scope_statement": "Granting only required permissions.",
+      "aliases": [
+        "least privilege access"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.gpu_inference",
+      "canonical_term": "GPU inference",
+      "domain": "deployment",
+      "scope_statement": "Running model inference on a GPU.",
+      "aliases": [
+        "GPU serving"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.cpu_inference",
+      "canonical_term": "CPU inference",
+      "domain": "deployment",
+      "scope_statement": "Running model inference on a CPU.",
+      "aliases": [
+        "CPU serving"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.batch_inference",
+      "canonical_term": "batch inference",
+      "domain": "deployment",
+      "scope_statement": "Processing a finite batch of requests.",
+      "aliases": [
+        "offline inference"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.online_serving",
+      "canonical_term": "online serving",
+      "domain": "deployment",
+      "scope_statement": "Serving requests interactively.",
+      "aliases": [
+        "online inference"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.model_gateway",
+      "canonical_term": "model gateway",
+      "domain": "deployment",
+      "scope_statement": "Routing requests to model providers.",
+      "aliases": [
+        "LLM gateway"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.rate_limiting",
+      "canonical_term": "rate limiting",
+      "domain": "deployment",
+      "scope_statement": "Restricting request volume.",
+      "aliases": [
+        "rate limiter"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.load_balancing",
+      "canonical_term": "load balancing",
+      "domain": "deployment",
+      "scope_statement": "Distributing work across workers or providers.",
+      "aliases": [
+        "load balancer"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.cache_hit",
+      "canonical_term": "cache hit",
+      "domain": "deployment",
+      "scope_statement": "Serving a result from cache.",
+      "aliases": [
+        "response cache"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.slo",
+      "canonical_term": "SLO",
+      "domain": "deployment",
+      "scope_statement": "Target reliability or latency objective.",
+      "aliases": [
+        "service level objective"
+      ],
+      "ontology_version": "1"
+    },
+    {
+      "concept_id": "deployment.cost_observability",
+      "canonical_term": "cost observability",
+      "domain": "deployment",
+      "scope_statement": "Measuring model and tool spend.",
+      "aliases": [
+        "cost tracking"
+      ],
+      "ontology_version": "1"
+    }
+  ],
+  "edges": [
+    {
+      "from_concept_id": "llm.transformer.transformer_architecture",
+      "to_concept_id": "llm.attention.self_attention",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "llm.attention.self_attention",
+      "to_concept_id": "llm.attention.query_key_value",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "llm.attention.query_key_value",
+      "to_concept_id": "llm.attention.kv_cache",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "llm.transformer.tokenization",
+      "to_concept_id": "llm.transformer.embedding",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "llm.transformer.embedding",
+      "to_concept_id": "llm.transformer.transformer_architecture",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "llm.training.pretraining",
+      "to_concept_id": "llm.training.supervised_fine_tuning",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.retrieval.retrieval_augmented_generation",
+      "to_concept_id": "agent.retrieval.retriever",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.retrieval.retriever",
+      "to_concept_id": "agent.retrieval.context_packing",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.retrieval.context_packing",
+      "to_concept_id": "agent.retrieval.citation_grounding",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.ai_agent",
+      "to_concept_id": "agent.core.agent_loop",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.agent_loop",
+      "to_concept_id": "agent.core.tool_calling",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.tool_calling",
+      "to_concept_id": "agent.core.tool_schema",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.ai_agent",
+      "to_concept_id": "agent.core.agent_state",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.agent_state",
+      "to_concept_id": "agent.memory.conversation_memory",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.memory.conversation_memory",
+      "to_concept_id": "agent.memory.memory_consolidation",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.protocol.model_context_protocol",
+      "to_concept_id": "agent.protocol.mcp_server",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.protocol.mcp_server",
+      "to_concept_id": "agent.protocol.mcp_tool",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.orchestration.workflow_orchestration",
+      "to_concept_id": "agent.orchestration.state_machine",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.orchestration.state_machine",
+      "to_concept_id": "agent.orchestration.checkpoint",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.orchestration.checkpoint",
+      "to_concept_id": "agent.orchestration.idempotency",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.agent_loop",
+      "to_concept_id": "agent.core.human_in_the_loop",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.core.tool_calling",
+      "to_concept_id": "agent.safety.tool_permission",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.safety.tool_permission",
+      "to_concept_id": "agent.safety.sandbox",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "agent.safety.sandbox",
+      "to_concept_id": "agent.safety.least_privilege",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "deployment.gpu_inference",
+      "to_concept_id": "deployment.online_serving",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "deployment.online_serving",
+      "to_concept_id": "deployment.model_gateway",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    },
+    {
+      "from_concept_id": "deployment.model_gateway",
+      "to_concept_id": "deployment.rate_limiting",
+      "edge_type": "prerequisite",
+      "weight": 1.0,
+      "source": "seed-ontology"
+    }
+  ],
+  "skills": [
+    {
+      "concept_id": "llm.transformer.transformer_architecture",
+      "skill_type": "recognize",
+      "rubric": "Identify Transformer architecture and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.tokenization",
+      "skill_type": "recognize",
+      "rubric": "Identify tokenization and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.embedding",
+      "skill_type": "recognize",
+      "rubric": "Identify embedding and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.positional_encoding",
+      "skill_type": "recognize",
+      "rubric": "Identify positional encoding and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.residual_connection",
+      "skill_type": "recognize",
+      "rubric": "Identify residual connection and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.layer_normalization",
+      "skill_type": "recognize",
+      "rubric": "Identify layer normalization and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.feed_forward_network",
+      "skill_type": "recognize",
+      "rubric": "Identify feed-forward network and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.logits",
+      "skill_type": "recognize",
+      "rubric": "Identify logits and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.softmax",
+      "skill_type": "recognize",
+      "rubric": "Identify softmax and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.transformer.autoregressive_modeling",
+      "skill_type": "recognize",
+      "rubric": "Identify autoregressive modeling and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.self_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify self-attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.query_key_value",
+      "skill_type": "recognize",
+      "rubric": "Identify query key value and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.scaled_dot_product_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify scaled dot-product attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.multi_head_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify multi-head attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.causal_mask",
+      "skill_type": "recognize",
+      "rubric": "Identify causal mask and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.kv_cache",
+      "skill_type": "recognize",
+      "rubric": "Identify KV cache and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.kv_cache",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of KV cache in your own words."
+    },
+    {
+      "concept_id": "llm.attention.kv_cache",
+      "skill_type": "apply",
+      "rubric": "Apply KV cache to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "llm.attention.kv_cache",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of KV cache to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "llm.attention.grouped_query_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify grouped-query attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.multi_query_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify multi-query attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.flash_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify flash attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.attention.long_context_attention",
+      "skill_type": "recognize",
+      "rubric": "Identify long-context attention and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.pretraining",
+      "skill_type": "recognize",
+      "rubric": "Identify pretraining and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.supervised_fine_tuning",
+      "skill_type": "recognize",
+      "rubric": "Identify supervised fine-tuning and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.instruction_tuning",
+      "skill_type": "recognize",
+      "rubric": "Identify instruction tuning and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.preference_optimization",
+      "skill_type": "recognize",
+      "rubric": "Identify preference optimization and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.rlhf",
+      "skill_type": "recognize",
+      "rubric": "Identify RLHF and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.dpo",
+      "skill_type": "recognize",
+      "rubric": "Identify DPO and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.synthetic_data",
+      "skill_type": "recognize",
+      "rubric": "Identify synthetic data and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.data_mixture",
+      "skill_type": "recognize",
+      "rubric": "Identify data mixture and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.curriculum_learning",
+      "skill_type": "recognize",
+      "rubric": "Identify curriculum learning and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.training.catastrophic_forgetting",
+      "skill_type": "recognize",
+      "rubric": "Identify catastrophic forgetting and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.decoding",
+      "skill_type": "recognize",
+      "rubric": "Identify decoding and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.greedy_decoding",
+      "skill_type": "recognize",
+      "rubric": "Identify greedy decoding and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.temperature",
+      "skill_type": "recognize",
+      "rubric": "Identify temperature and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.top_k_sampling",
+      "skill_type": "recognize",
+      "rubric": "Identify top-k sampling and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.top_p_sampling",
+      "skill_type": "recognize",
+      "rubric": "Identify top-p sampling and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.speculative_decoding",
+      "skill_type": "recognize",
+      "rubric": "Identify speculative decoding and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.speculative_decoding",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of speculative decoding in your own words."
+    },
+    {
+      "concept_id": "llm.inference.speculative_decoding",
+      "skill_type": "apply",
+      "rubric": "Apply speculative decoding to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "llm.inference.speculative_decoding",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of speculative decoding to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "llm.inference.continuous_batching",
+      "skill_type": "recognize",
+      "rubric": "Identify continuous batching and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.prefill",
+      "skill_type": "recognize",
+      "rubric": "Identify prefill and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.decode_step",
+      "skill_type": "recognize",
+      "rubric": "Identify decode step and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.inference.time_to_first_token",
+      "skill_type": "recognize",
+      "rubric": "Identify time to first token and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.quantization",
+      "skill_type": "recognize",
+      "rubric": "Identify quantization and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.quantization",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of quantization in your own words."
+    },
+    {
+      "concept_id": "llm.compression.quantization",
+      "skill_type": "apply",
+      "rubric": "Apply quantization to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "llm.compression.quantization",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of quantization to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "llm.compression.gptq",
+      "skill_type": "recognize",
+      "rubric": "Identify GPTQ and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.awq",
+      "skill_type": "recognize",
+      "rubric": "Identify AWQ and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.bitsandbytes",
+      "skill_type": "recognize",
+      "rubric": "Identify bitsandbytes and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.knowledge_distillation",
+      "skill_type": "recognize",
+      "rubric": "Identify knowledge distillation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.pruning",
+      "skill_type": "recognize",
+      "rubric": "Identify pruning and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.low_rank_adaptation",
+      "skill_type": "recognize",
+      "rubric": "Identify low-rank adaptation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.mixture_of_experts",
+      "skill_type": "recognize",
+      "rubric": "Identify mixture of experts and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.model_parallelism",
+      "skill_type": "recognize",
+      "rubric": "Identify model parallelism and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.compression.memory_bandwidth",
+      "skill_type": "recognize",
+      "rubric": "Identify memory bandwidth and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.benchmark_contamination",
+      "skill_type": "recognize",
+      "rubric": "Identify benchmark contamination and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.exact_match",
+      "skill_type": "recognize",
+      "rubric": "Identify exact match and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.pass_at_k",
+      "skill_type": "recognize",
+      "rubric": "Identify pass at k and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.calibration",
+      "skill_type": "recognize",
+      "rubric": "Identify calibration and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.hallucination",
+      "skill_type": "recognize",
+      "rubric": "Identify hallucination and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.reasoning_benchmark",
+      "skill_type": "recognize",
+      "rubric": "Identify reasoning benchmark and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.instruction_following_evaluation",
+      "skill_type": "recognize",
+      "rubric": "Identify instruction following evaluation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.red_teaming",
+      "skill_type": "recognize",
+      "rubric": "Identify red teaming and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.regression_test",
+      "skill_type": "recognize",
+      "rubric": "Identify regression test and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "llm.evaluation.evaluation_harness",
+      "skill_type": "recognize",
+      "rubric": "Identify evaluation harness and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.ai_agent",
+      "skill_type": "recognize",
+      "rubric": "Identify AI agent and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.ai_agent",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of AI agent in your own words."
+    },
+    {
+      "concept_id": "agent.core.ai_agent",
+      "skill_type": "apply",
+      "rubric": "Apply AI agent to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "agent.core.ai_agent",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of AI agent to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "agent.core.agent_loop",
+      "skill_type": "recognize",
+      "rubric": "Identify agent loop and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.planner",
+      "skill_type": "recognize",
+      "rubric": "Identify planner and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.executor",
+      "skill_type": "recognize",
+      "rubric": "Identify executor and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.tool_calling",
+      "skill_type": "recognize",
+      "rubric": "Identify tool calling and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.tool_calling",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of tool calling in your own words."
+    },
+    {
+      "concept_id": "agent.core.tool_calling",
+      "skill_type": "apply",
+      "rubric": "Apply tool calling to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "agent.core.tool_calling",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of tool calling to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "agent.core.tool_schema",
+      "skill_type": "recognize",
+      "rubric": "Identify tool schema and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.agent_state",
+      "skill_type": "recognize",
+      "rubric": "Identify agent state and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.task_decomposition",
+      "skill_type": "recognize",
+      "rubric": "Identify task decomposition and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.delegation",
+      "skill_type": "recognize",
+      "rubric": "Identify delegation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.core.human_in_the_loop",
+      "skill_type": "recognize",
+      "rubric": "Identify human in the loop and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_augmented_generation",
+      "skill_type": "recognize",
+      "rubric": "Identify retrieval augmented generation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_augmented_generation",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of retrieval augmented generation in your own words."
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_augmented_generation",
+      "skill_type": "apply",
+      "rubric": "Apply retrieval augmented generation to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_augmented_generation",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of retrieval augmented generation to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "agent.retrieval.retriever",
+      "skill_type": "recognize",
+      "rubric": "Identify retriever and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.embedding_search",
+      "skill_type": "recognize",
+      "rubric": "Identify embedding search and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.hybrid_search",
+      "skill_type": "recognize",
+      "rubric": "Identify hybrid search and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.reranker",
+      "skill_type": "recognize",
+      "rubric": "Identify reranker and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.chunking",
+      "skill_type": "recognize",
+      "rubric": "Identify chunking and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.metadata_filter",
+      "skill_type": "recognize",
+      "rubric": "Identify metadata filter and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.context_packing",
+      "skill_type": "recognize",
+      "rubric": "Identify context packing and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.citation_grounding",
+      "skill_type": "recognize",
+      "rubric": "Identify citation grounding and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.retrieval.retrieval_evaluation",
+      "skill_type": "recognize",
+      "rubric": "Identify retrieval evaluation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.conversation_memory",
+      "skill_type": "recognize",
+      "rubric": "Identify conversation memory and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.working_memory",
+      "skill_type": "recognize",
+      "rubric": "Identify working memory and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.episodic_memory",
+      "skill_type": "recognize",
+      "rubric": "Identify episodic memory and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.semantic_memory",
+      "skill_type": "recognize",
+      "rubric": "Identify semantic memory and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.procedural_memory",
+      "skill_type": "recognize",
+      "rubric": "Identify procedural memory and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.memory_consolidation",
+      "skill_type": "recognize",
+      "rubric": "Identify memory consolidation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.memory_retrieval",
+      "skill_type": "recognize",
+      "rubric": "Identify memory retrieval and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.memory_decay",
+      "skill_type": "recognize",
+      "rubric": "Identify memory decay and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.memory_provenance",
+      "skill_type": "recognize",
+      "rubric": "Identify memory provenance and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.memory.memory_deletion",
+      "skill_type": "recognize",
+      "rubric": "Identify memory deletion and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.model_context_protocol",
+      "skill_type": "recognize",
+      "rubric": "Identify Model Context Protocol and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.model_context_protocol",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of Model Context Protocol in your own words."
+    },
+    {
+      "concept_id": "agent.protocol.model_context_protocol",
+      "skill_type": "apply",
+      "rubric": "Apply Model Context Protocol to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "agent.protocol.model_context_protocol",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of Model Context Protocol to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "agent.protocol.mcp_server",
+      "skill_type": "recognize",
+      "rubric": "Identify MCP server and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.mcp_tool",
+      "skill_type": "recognize",
+      "rubric": "Identify MCP tool and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.mcp_resource",
+      "skill_type": "recognize",
+      "rubric": "Identify MCP resource and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.json_rpc",
+      "skill_type": "recognize",
+      "rubric": "Identify JSON-RPC and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.streaming_protocol",
+      "skill_type": "recognize",
+      "rubric": "Identify streaming protocol and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.openai_compatible_api",
+      "skill_type": "recognize",
+      "rubric": "Identify OpenAI compatible API and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.provider_adapter",
+      "skill_type": "recognize",
+      "rubric": "Identify provider adapter and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.capability_negotiation",
+      "skill_type": "recognize",
+      "rubric": "Identify capability negotiation and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.protocol.sidecar_service",
+      "skill_type": "recognize",
+      "rubric": "Identify sidecar service and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.workflow_orchestration",
+      "skill_type": "recognize",
+      "rubric": "Identify workflow orchestration and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.state_machine",
+      "skill_type": "recognize",
+      "rubric": "Identify state machine and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.parallel_execution",
+      "skill_type": "recognize",
+      "rubric": "Identify parallel execution and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.queue",
+      "skill_type": "recognize",
+      "rubric": "Identify queue and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.retry_policy",
+      "skill_type": "recognize",
+      "rubric": "Identify retry policy and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.timeout",
+      "skill_type": "recognize",
+      "rubric": "Identify timeout and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.checkpoint",
+      "skill_type": "recognize",
+      "rubric": "Identify checkpoint and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.idempotency",
+      "skill_type": "recognize",
+      "rubric": "Identify idempotency and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.saga",
+      "skill_type": "recognize",
+      "rubric": "Identify saga and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.orchestration.observability",
+      "skill_type": "recognize",
+      "rubric": "Identify observability and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.prompt_injection",
+      "skill_type": "recognize",
+      "rubric": "Identify prompt injection and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.prompt_injection",
+      "skill_type": "explain",
+      "rubric": "Explain the mechanism, purpose, and one limitation of prompt injection in your own words."
+    },
+    {
+      "concept_id": "agent.safety.prompt_injection",
+      "skill_type": "apply",
+      "rubric": "Apply prompt injection to a concrete LLM or Agent design scenario."
+    },
+    {
+      "concept_id": "agent.safety.prompt_injection",
+      "skill_type": "transfer",
+      "rubric": "Transfer the idea of prompt injection to a new architecture or operational constraint."
+    },
+    {
+      "concept_id": "agent.safety.tool_permission",
+      "skill_type": "recognize",
+      "rubric": "Identify tool permission and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.sandbox",
+      "skill_type": "recognize",
+      "rubric": "Identify sandbox and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.secret_handling",
+      "skill_type": "recognize",
+      "rubric": "Identify secret handling and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.data_minimization",
+      "skill_type": "recognize",
+      "rubric": "Identify data minimization and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.audit_trail",
+      "skill_type": "recognize",
+      "rubric": "Identify audit trail and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.approval_gate",
+      "skill_type": "recognize",
+      "rubric": "Identify approval gate and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.policy_enforcement",
+      "skill_type": "recognize",
+      "rubric": "Identify policy enforcement and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.exfiltration",
+      "skill_type": "recognize",
+      "rubric": "Identify exfiltration and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "agent.safety.least_privilege",
+      "skill_type": "recognize",
+      "rubric": "Identify least privilege and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.gpu_inference",
+      "skill_type": "recognize",
+      "rubric": "Identify GPU inference and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.cpu_inference",
+      "skill_type": "recognize",
+      "rubric": "Identify CPU inference and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.batch_inference",
+      "skill_type": "recognize",
+      "rubric": "Identify batch inference and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.online_serving",
+      "skill_type": "recognize",
+      "rubric": "Identify online serving and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.model_gateway",
+      "skill_type": "recognize",
+      "rubric": "Identify model gateway and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.rate_limiting",
+      "skill_type": "recognize",
+      "rubric": "Identify rate limiting and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.load_balancing",
+      "skill_type": "recognize",
+      "rubric": "Identify load balancing and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.cache_hit",
+      "skill_type": "recognize",
+      "rubric": "Identify cache hit and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.slo",
+      "skill_type": "recognize",
+      "rubric": "Identify SLO and distinguish it from nearby terms."
+    },
+    {
+      "concept_id": "deployment.cost_observability",
+      "skill_type": "recognize",
+      "rubric": "Identify cost observability and distinguish it from nearby terms."
+    }
+  ]
+}

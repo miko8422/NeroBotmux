@@ -7,6 +7,7 @@ import { decide, DEFAULT_RETENTION, readConversation, turnStats, type ConvMessag
 import type { MemoryStore } from './memory.js';
 import type { ManagerUser, UserStore } from './users.js';
 import { userFolder } from './users.js';
+import { curateHumanRsi } from './human-rsi.js';
 
 export interface ObservedSession {
   sessionId: string;
@@ -33,6 +34,8 @@ export interface RotationDeps {
   /** Tell the chat a requested fresh conversation (/new) is ready. */
   notifyRotated?(user: ManagerUser, epoch: Epoch): Promise<void>;
   config?: RetentionConfig;
+  /** Optional Human-RSI evidence sink. Set HRSI_ENABLED=1 or this field to enable. */
+  humanRsi?: { enabled?: boolean; dbPath?: string };
   now(): number;
   log(message: string): void;
 }
@@ -66,6 +69,16 @@ async function curateEpoch(epoch: Epoch, user: ManagerUser, deps: RotationDeps, 
       memories: deps.memory.list(user.userId),
       conversation: fresh,
     });
+    // Human-RSI is an evidence/proposal sink. It never mutates mastery silently,
+    // and a missing/broken Python service must not block memory rotation.
+    if (deps.humanRsi?.enabled ?? process.env.HRSI_ENABLED === '1') {
+      try {
+        const hrsi = await curateHumanRsi(user.userId, fresh, { dataDir: deps.dataDir, dbPath: deps.humanRsi?.dbPath });
+        deps.log(`[manager] ${user.userId}: Human-RSI curated ${hrsi.proposals?.length ?? 0} pending proposal(s)`);
+      } catch (err) {
+        deps.log(`[manager] ${user.userId}: Human-RSI unavailable; continuing memory rotation (${err instanceof Error ? err.message : String(err)})`);
+      }
+    }
     const applied = deps.memory.apply(user.userId, toMemoryOps(result), `curator:${epoch.sessionId}`, deps.now());
     deps.log(`[manager] ${user.userId}: memory +${applied.added} ~${applied.updated} -${applied.deleted} (skipped ${applied.skipped})`);
     handoff = renderHandoff(result.handoff, conv, endedAt);

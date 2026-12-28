@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Human-RSI Knowledge Bank</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #101318; color: #e8edf2; }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px; }
+    input, button { border: 1px solid #3c4855; border-radius: 8px; padding: 10px 12px; background: #171d24; color: inherit; }
+    button { cursor: pointer; background: #2764d8; border-color: #3980ff; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; }
+    .card, .panel { background: #171d24; border: 1px solid #293541; border-radius: 12px; padding: 16px; }
+    .value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .muted { color: #9da9b6; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Human-RSI Knowledge Bank</h1>
+  <p class="muted">Review competency state and retrieve a compact learning context.</p>
+  <div class="toolbar">
+    <input id="user" value="local-user" aria-label="User ID">
+    <input id="topic" value="KV cache" aria-label="Topic">
+    <button onclick="loadAll()">Refresh</button>
+  </div>
+  <section id="cards" class="cards"></section>
+  <div class="panel" style="margin-top:16px"><h2>Context</h2><pre id="context">Loading…</pre></div>
+  <div class="panel" style="margin-top:16px"><h2>Learning plan</h2><pre id="plan">Loading…</pre></div>
+</main>
+<script>
+async function get(path) { const r = await fetch(path); if (!r.ok) throw new Error(await r.text()); return r.json(); }
+async function loadAll() {
+  const u = encodeURIComponent(document.getElementById('user').value);
+  const t = encodeURIComponent(document.getElementById('topic').value);
+  try {
+    const [summary, context, plan] = await Promise.all([
+      get(`/dashboard/${u}`), get(`/context/${u}?topic=${t}`), get(`/learning-plan/${u}?topic=${t}`)
+    ]);
+    document.getElementById('cards').innerHTML = Object.entries(summary.levels).map(([k,v]) => `<div class="card"><div class="muted">${k}</div><div class="value">${v}</div></div>`).join('') + `<div class="card"><div class="muted">pending proposals</div><div class="value">${summary.pending_proposals}</div></div>`;
+    document.getElementById('context').textContent = JSON.stringify(context, null, 2);
+    document.getElementById('plan').textContent = JSON.stringify(plan, null, 2);
+  } catch (e) { document.getElementById('context').textContent = String(e); }
+}
+loadAll();
+</script>
+</body>
+</html>

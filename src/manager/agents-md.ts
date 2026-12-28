@@ -53,6 +53,8 @@ settings.
 | See / stop watches | \`botmux manager watches\`, \`botmux manager unwatch <ref>\` |
 | Remember / forget something on request | \`botmux manager memory add "<fact>" [--topic T]\`, \`botmux manager memory forget <id or words>\` |
 | Show the memory bank | \`botmux manager memory list\` |
+| Learning knowledge bank | \`botmux manager hrsi search \"KV cache\"\`, \`hrsi context <topic>\`, \`hrsi plan <topic>\`, \`hrsi state\` |
+| Review learning proposals | \`botmux manager hrsi proposals\`, \`hrsi approve <proposal-id>\`, \`hrsi reject <proposal-id>\` |
 | What people on X say about something | \`botmux manager news search "<query>"\` (archive), add \`--live\` to search X now |
 | Recent archived tweets | \`botmux manager news recent [--days N] [--author HANDLE] [--topic ID]\` |
 | Search arXiv papers | \`botmux manager arxiv search "<words>" [--recent] [--category cs.CL] [--max N]\` |

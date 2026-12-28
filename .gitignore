@@ -56,3 +56,8 @@ src/desktop/assets/*.png
 
 # local tmux client logs
 tmux-client-*.log
+# Human-RSI local runtime and user data
+services/human-rsi-bank/.venv/
+services/human-rsi-bank/data/
+services/human-rsi-bank/.pytest_cache/
+services/human-rsi-bank/*.egg-info/

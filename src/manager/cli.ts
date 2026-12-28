@@ -22,6 +22,7 @@ import { spawn } from 'node:child_process';
 import { ensureExecutor, isExecutorCli, removeExecutors, syncExecutors, EXECUTOR_CLIS, type ExecutorDeps } from './executors.js';
 import { codeModelFor } from './commands.js';
 import { isValidRoleProfileId, listRoleProfileEntries, listRoleProfiles, writeRoleProfileEntry } from '../services/role-profile-store.js';
+import { humanRsiCommand } from './human-rsi.js';
 
 const USAGE = `botmux manager — manage Codex sessions across bots (manager_bot's tool)
 
@@ -47,6 +48,8 @@ const USAGE = `botmux manager — manage Codex sessions across bots (manager_bot
         | sandbox <id> on|off
   groups list | pending | add <id> --chat oc_… [--name N] [--roots A,B] [--notify u1,u2] | show | remove <id> --yes | roots | persona | notify <id> u1,u2
   audit [--actor ID] [--limit N]
+  hrsi search <words> | context <topic> | state | mastery <concept-id> | plan <topic> | probe <concept-id>
+       proposals [status] | reviews | approve <proposal-id> [note] | reject <proposal-id> [note]
   launch … [--cli codex|claude-code]   runs on the caller's own sandboxed executor
   (from a host terminal you act as admin; --as <user> acts for a user, --all shows everyone's)
   setup --env-file F [--executor APP_ID] [--role-cards DIR] [--role PROFILE] [--keep-executor-feishu]`;
@@ -771,6 +774,20 @@ async function cmdMemory(args: Args): Promise<number> {
   });
 }
 
+async function cmdHumanRsi(args: Args): Promise<number> {
+  return withCaller(args, async (caller) => {
+    const user = needUser(caller);
+    const command = args.positional.shift() ?? 'state';
+    const commandArgs = [...args.positional];
+    const note = flag(args, '--note');
+    if (note && (command === 'approve' || command === 'reject')) commandArgs.push(note);
+    const result = await humanRsiCommand(command, commandArgs, user.userId, { dataDir: dataDir() });
+    const json = args.flags.has('--json');
+    print(json, { ok: true, humanRsi: result }, json ? '' : JSON.stringify(result, null, 2));
+    return 0;
+  });
+}
+
 async function cmdDigest(args: Args): Promise<number> {
   const sub = args.positional.shift() ?? 'status';
   return withCaller(args, async (caller, _registry, users) => {
@@ -974,6 +991,7 @@ export async function cmdManager(argv: readonly string[]): Promise<number> {
       case 'audit': return await cmdAudit(args);
       case 'me': return await cmdMe(args);
       case 'memory': return await cmdMemory(args);
+      case 'hrsi': case 'human-rsi': case 'learning': return await cmdHumanRsi(args);
       case 'digest': return await cmdDigest(args);
       case 'sync': return await cmdSync(args);
       case 'setup': return await cmdSetup(args);

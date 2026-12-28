@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "human-rsi-bank"
+version = "0.2.0"
+description = "Provider-neutral LLM and Agent competency knowledge bank"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.100",
+  "uvicorn[standard]>=0.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+hrsi = "adapters.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["service*", "adapters*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

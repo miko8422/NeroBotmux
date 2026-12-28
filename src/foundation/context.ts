@@ -1,11 +1,16 @@
-import { randomUUID } from 'node:crypto';
 import type { ContextEntry, ContextEpoch } from './contracts.js';
 import { FoundationStore } from './store.js';
 
 export interface ContextPolicy { maxEntries: number; maxChars: number; }
 
 export class ContextLedger {
-  constructor(private readonly store: FoundationStore, private readonly policy: ContextPolicy = { maxEntries: 80, maxChars: 48_000 }) {}
+  private readonly store: FoundationStore;
+  private readonly policy: ContextPolicy;
+
+  constructor(store: FoundationStore, policy: ContextPolicy = { maxEntries: 80, maxChars: 48_000 }) {
+    this.store = store;
+    this.policy = policy;
+  }
 
   current(sessionId: string): ContextEpoch {
     const epochs = this.store.epochs(sessionId);

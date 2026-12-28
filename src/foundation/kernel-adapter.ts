@@ -2,7 +2,8 @@ import type { BotmuxKernel, ExecutionAdapter, ExecutionRequest, SessionObservati
 
 /** Adapter boundary for the native botmux kernel. No manager or platform policy belongs here. */
 export class BotmuxKernelAdapter implements ExecutionAdapter {
-  constructor(private readonly kernel: BotmuxKernel) {}
+  private readonly kernel: BotmuxKernel;
+  constructor(kernel: BotmuxKernel) { this.kernel = kernel; }
   async start(request: ExecutionRequest): Promise<{ backendSessionId: string }> {
     return { backendSessionId: (await this.kernel.launch(request)).sessionId };
   }

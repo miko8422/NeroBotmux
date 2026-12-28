@@ -3,7 +3,13 @@ import type { ControlMessage, ExecutionAdapter, ExecutionRequest, LogicalSession
 import { FoundationStore } from './store.js';
 
 export class SessionSupervisor {
-  constructor(private readonly store: FoundationStore, private readonly adapter: ExecutionAdapter) {}
+  private readonly store: FoundationStore;
+  private readonly adapter: ExecutionAdapter;
+
+  constructor(store: FoundationStore, adapter: ExecutionAdapter) {
+    this.store = store;
+    this.adapter = adapter;
+  }
 
   existingManager(): LogicalSession | undefined {
     return this.store.sessions().filter(s => s.kind === 'manager' && s.status !== 'closed').at(-1);

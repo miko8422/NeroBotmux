@@ -22,7 +22,9 @@ export function normalizeLarkEvent(event: LarkEventLike, now = Date.now()): Inpu
 }
 
 export class LarkIngress {
-  constructor(private readonly host: ManagerHost, private readonly transport: LarkTransport) {}
+  private readonly host: ManagerHost;
+  private readonly transport: LarkTransport;
+  constructor(host: ManagerHost, transport: LarkTransport) { this.host = host; this.transport = transport; }
   async receive(event: LarkEventLike): Promise<InputEnvelope | null> { const input = normalizeLarkEvent(event); if (!input) return null; await this.host.acceptInput(input); return input; }
   async reply(destination: string, text: string, conversationId?: string): Promise<void> { await this.transport.send(this.host.output(destination, text, conversationId)); }
 }

@@ -3,7 +3,8 @@ import type { ManagerHost } from './manager-host.js';
 
 /** In-process API surface for HTTP, CLI, Lark and future ingress adapters. */
 export class FoundationRuntimeApi {
-  constructor(private readonly host: ManagerHost) {}
+  private readonly host: ManagerHost;
+  constructor(host: ManagerHost) { this.host = host; }
   sessions() { return this.host.store.sessions(); }
   events(sessionId?: string) { return this.host.store.events(sessionId); }
   archives() { return this.host.store.archives(); }
